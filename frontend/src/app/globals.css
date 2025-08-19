@@ -1,0 +1,349 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 94.1%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-property-primary text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors duration-200;
+  }
+  
+  .btn-secondary {
+    @apply bg-property-secondary text-white px-6 py-3 rounded-lg font-semibold hover:bg-slate-600 transition-colors duration-200;
+  }
+  
+  .btn-outline {
+    @apply border-2 border-property-primary text-property-primary px-6 py-3 rounded-lg font-semibold hover:bg-property-primary hover:text-white transition-colors duration-200;
+  }
+  
+  .card {
+    @apply bg-white rounded-xl shadow-lg border border-gray-200 p-6;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-property-primary focus:border-transparent transition-all duration-200;
+  }
+  
+  .property-card {
+    @apply bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden hover:shadow-xl transition-shadow duration-300;
+  }
+  
+  .property-image {
+    @apply w-full h-48 object-cover;
+  }
+  
+  .property-price {
+    @apply text-2xl font-bold text-property-primary;
+  }
+  
+  .property-location {
+    @apply text-gray-600 text-sm flex items-center gap-1;
+  }
+  
+  .property-features {
+    @apply flex items-center gap-4 text-sm text-gray-500;
+  }
+  
+  .feature-item {
+    @apply flex items-center gap-1;
+  }
+  
+  .search-bar {
+    @apply w-full max-w-4xl mx-auto bg-white rounded-full shadow-lg border border-gray-200 p-2;
+  }
+  
+  .map-container {
+    @apply w-full h-96 rounded-xl overflow-hidden shadow-lg;
+  }
+  
+  .filter-panel {
+    @apply bg-white rounded-xl shadow-lg border border-gray-200 p-6;
+  }
+  
+  .filter-group {
+    @apply space-y-3;
+  }
+  
+  .filter-label {
+    @apply text-sm font-semibold text-gray-700;
+  }
+  
+  .filter-input {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-property-primary focus:border-transparent;
+  }
+  
+  .filter-select {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-property-primary focus:border-transparent bg-white;
+  }
+  
+  .filter-range {
+    @apply w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer;
+  }
+  
+  .filter-range::-webkit-slider-thumb {
+    @apply appearance-none w-5 h-5 bg-property-primary rounded-full cursor-pointer;
+  }
+  
+  .filter-range::-moz-range-thumb {
+    @apply w-5 h-5 bg-property-primary rounded-full cursor-pointer border-0;
+  }
+  
+  .pagination {
+    @apply flex items-center justify-center gap-2 mt-8;
+  }
+  
+  .pagination-item {
+    @apply px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors duration-200;
+  }
+  
+  .pagination-active {
+    @apply bg-property-primary text-white border-property-primary;
+  }
+  
+  .loading-spinner {
+    @apply animate-spin rounded-full h-8 w-8 border-b-2 border-property-primary;
+  }
+  
+  .error-message {
+    @apply text-red-600 text-sm mt-2;
+  }
+  
+  .success-message {
+    @apply text-green-600 text-sm mt-2;
+  }
+  
+  .info-message {
+    @apply text-blue-600 text-sm mt-2;
+  }
+  
+  .warning-message {
+    @apply text-yellow-600 text-sm mt-2;
+  }
+  
+  .modal-overlay {
+    @apply fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50;
+  }
+  
+  .modal-content {
+    @apply bg-white rounded-xl shadow-2xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto;
+  }
+  
+  .tooltip {
+    @apply absolute z-10 px-3 py-2 text-sm text-white bg-gray-900 rounded-lg shadow-lg;
+  }
+  
+  .dropdown-menu {
+    @apply absolute z-10 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-2;
+  }
+  
+  .dropdown-item {
+    @apply block w-full px-4 py-2 text-left text-gray-700 hover:bg-gray-100 transition-colors duration-200;
+  }
+  
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  
+  .badge-primary {
+    @apply bg-property-primary text-white;
+  }
+  
+  .badge-secondary {
+    @apply bg-property-secondary text-white;
+  }
+  
+  .badge-success {
+    @apply bg-property-success text-white;
+  }
+  
+  .badge-warning {
+    @apply bg-property-warning text-white;
+  }
+  
+  .badge-error {
+    @apply bg-property-error text-white;
+  }
+  
+  .badge-outline {
+    @apply border border-gray-300 text-gray-700;
+  }
+  
+  .avatar {
+    @apply w-10 h-10 rounded-full object-cover;
+  }
+  
+  .avatar-lg {
+    @apply w-16 h-16 rounded-full object-cover;
+  }
+  
+  .avatar-xl {
+    @apply w-24 h-24 rounded-full object-cover;
+  }
+  
+  .divider {
+    @apply border-t border-gray-200 my-6;
+  }
+  
+  .section-title {
+    @apply text-2xl font-bold text-gray-900 mb-6;
+  }
+  
+  .section-subtitle {
+    @apply text-lg font-semibold text-gray-700 mb-4;
+  }
+  
+  .text-muted {
+    @apply text-gray-500;
+  }
+  
+  .text-primary {
+    @apply text-property-primary;
+  }
+  
+  .text-secondary {
+    @apply text-property-secondary;
+  }
+  
+  .text-success {
+    @apply text-property-success;
+  }
+  
+  .text-warning {
+    @apply text-property-warning;
+  }
+  
+  .text-error {
+    @apply text-property-error;
+  }
+  
+  .bg-primary {
+    @apply bg-property-primary;
+  }
+  
+  .bg-secondary {
+    @apply bg-property-secondary;
+  }
+  
+  .bg-success {
+    @apply bg-property-success;
+  }
+  
+  .bg-warning {
+    @apply bg-property-warning;
+  }
+  
+  .bg-error {
+    @apply bg-property-error;
+  }
+  
+  .border-primary {
+    @apply border-property-primary;
+  }
+  
+  .border-secondary {
+    @apply border-property-secondary;
+  }
+  
+  .border-success {
+    @apply border-property-success;
+  }
+  
+  .border-warning {
+    @apply border-property-warning;
+  }
+  
+  .border-error {
+    @apply border-property-error;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-property-primary to-property-accent bg-clip-text text-transparent;
+  }
+  
+  .glass-effect {
+    @apply bg-white bg-opacity-80 backdrop-blur-sm border border-white border-opacity-20;
+  }
+  
+  .shadow-soft {
+    box-shadow: 0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04);
+  }
+  
+  .shadow-medium {
+    box-shadow: 0 4px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+  
+  .shadow-strong {
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.15), 0 2px 10px -2px rgba(0, 0, 0, 0.05);
+  }
+}
